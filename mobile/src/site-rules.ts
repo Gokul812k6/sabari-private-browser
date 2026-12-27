@@ -44,7 +44,7 @@ export function siteKind(url: string): SiteKind {
   return 'other';
 }
 
-export type PageIssue = 'human' | 'signIn' | 'refused' | 'busy' | 'gatewayTimeout';
+export type PageIssue = 'human' | 'signIn' | 'refused' | 'badRequest' | 'busy' | 'gatewayTimeout';
 
 /**
  * Only the status code is visible to the app. AWS WAF shows its picture puzzle with 405, so
@@ -52,6 +52,7 @@ export type PageIssue = 'human' | 'signIn' | 'refused' | 'busy' | 'gatewayTimeou
  */
 export function pageIssueFromStatus(status: number, official: boolean): PageIssue | null {
   if (status === 405 && official) return 'human';
+  if (status === 400) return 'badRequest';
   if (status === 401) return 'signIn';
   if (status === 403) return 'refused';
   if (status === 504) return 'gatewayTimeout';

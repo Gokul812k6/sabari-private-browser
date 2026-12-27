@@ -25,6 +25,7 @@ const WebView = WebViewBase as unknown as ComponentType<AndroidWebViewProps & { 
 const ISSUE_TEXT: Record<PageIssue, TextKey> = {
   human: 'verify.human',
   signIn: 'm.signIn',
+  badRequest: 'm.badRequest',
   refused: 'm.refused',
   busy: 'm.busy',
   gatewayTimeout: 'err.timeout',
@@ -121,12 +122,16 @@ export function SiteScreen() {
     Linking.openURL(target).catch(() => setNotice('m.noApp'));
   };
 
+  // Navigating inside the same page window keeps the site's own sign-in; rebuilding it would log the person out.
   const goHome = () => {
     setError(null);
     setAutoRetried(false);
     setIssue(null);
-    setNav({ url: OFFICIAL_HOME, canGoBack: false, canGoForward: false });
-    setHomeKey((k) => k + 1);
+    web.current?.injectJavaScript(`window.location.assign(${JSON.stringify(OFFICIAL_HOME)}); true;`);
+  };
+
+  const openNetworkSettings = () => {
+    Linking.sendIntent('android.settings.WIRELESS_SETTINGS').catch(() => setNotice('m.noApp'));
   };
 
   const tryAgain = () => {
@@ -181,7 +186,11 @@ export function SiteScreen() {
         {issue === 'human' && <Notice textKey="verify.hint" tone="info" icon="shield" />}
         {(level === 'SLOW' || level === 'EXTENDED') && <Notice textKey="m.waitHint" tone="warning" icon="hourglass-top" />}
         {level === 'WAITING' && <Notice textKey="load.WAITING" tone="info" icon="hourglass-empty" />}
-        {resting && !notice && issue === 'busy' && <Notice textKey="m.cooldown" tone="info" icon="hourglass-empty" />}
+        {resting && !loading && (
+          <Txt size={14} weight="bold" color={palette.textMuted}>
+            {t('m.refreshReady')} {Math.max(1, Math.ceil((restUntil - now) / 1000))}s
+          </Txt>
+        )}
         {error && !autoRetried && error !== 'certificate' && error !== 'other' && (
           <Notice textKey="m.autoRetry" tone="info" icon="autorenew" />
         )}
@@ -222,6 +231,11 @@ export function SiteScreen() {
             if (found === 'busy' || found === 'gatewayTimeout') setRestUntil(Date.now() + BUSY_REST_MS);
           }}
           onError={(e) => setError(errorKindFromCode(e.nativeEvent.code))}
+          onRenderProcessGone={() => {
+            setLoading(false);
+            setError('crashed');
+            setHomeKey((k) => k + 1);
+          }}
           renderError={() => <View />}
           setSupportMultipleWindows={false}
           javaScriptEnabled
@@ -246,6 +260,12 @@ export function SiteScreen() {
             <Notice textKey={ERROR_TEXT[error]} tone="error" />
             <BigButton label={t('act.tryAgain')} icon="refresh" onPress={tryAgain} style={{ alignSelf: 'stretch' }} />
             <BigButton label={t('tb.home')} icon="home" tone="outline" onPress={goHome} style={{ alignSelf: 'stretch' }} />
+            {(error === 'dns' || error === 'offline' || error === 'timeout') && (
+              <>
+                <Notice textKey="m.dnsTip" tone="info" icon="dns" />
+                <BigButton label={t('m.netSettings')} icon="settings" tone="outline" onPress={openNetworkSettings} style={{ alignSelf: 'stretch' }} />
+              </>
+            )}
           </View>
         )}
       </View>
