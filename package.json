@@ -1,0 +1,46 @@
+{
+  "name": "sabari-private-browser",
+  "productName": "Sabari Private Browser",
+  "version": "1.0.0",
+  "description": "A private, simple desktop browser for the official Sabarimala booking website.",
+  "author": "Sabari Private Browser",
+  "license": "MIT",
+  "private": true,
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "dev:desktop": "concurrently -k -n ui,app \"npm:dev\" \"npm:dev:app\"",
+    "dev:app": "tsc -p tsconfig.electron.json && wait-on tcp:127.0.0.1:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .",
+    "dev:mock": "concurrently -k -n mock,ui,app \"npm:mock\" \"npm:dev\" \"tsc -p tsconfig.electron.json && wait-on tcp:127.0.0.1:5173 tcp:127.0.0.1:4010 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 SABARI_MOCK_URL=http://localhost:4010 electron .\"",
+    "mock": "tsx tests/mock-server/start.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "vitest run",
+    "build": "npm run typecheck && vite build && tsc -p tsconfig.electron.json",
+    "dist": "npm run build && electron-builder --win --config electron-builder.yml"
+  },
+  "dependencies": {
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@fontsource/manrope": "^5.2.8",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.20.6",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.0",
+    "vitest": "^5.1.2",
+    "wait-on": "^9.0.1"
+  }
+}
