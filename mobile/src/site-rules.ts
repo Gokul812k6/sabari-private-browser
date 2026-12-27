@@ -6,14 +6,20 @@ export type LinkDecision = 'load' | 'external' | 'block';
 const APP_SCHEMES = /^(upi|tel|mailto|phonepe|paytmmp|tez|gpay|bhim|credpay):/i;
 
 /**
- * Pages may move between any HTTPS sites (bank pages, payment gateways); plain HTTP and
- * unknown schemes are blocked. UPI and phone links are handed to the phone's own apps.
+ * Only the official site is browsed. The official site may hand over to a payment gateway, and
+ * once on a payment page the bank's own secure pages (OTP, 3-D Secure) are allowed so payment can
+ * finish. Embedded frames may use any HTTPS page because the site's security checks run in them.
+ * Everything else, plain HTTP and unknown schemes are blocked; UPI links open the phone's apps.
  */
-export function decideLink(url: string): LinkDecision {
+export function decideLink(url: string, topFrame: boolean, current: SiteKind): LinkDecision {
   if (/^(about:blank|about:srcdoc|blob:|data:)/i.test(url)) return 'load';
-  if (/^https:/i.test(url)) return checkNavigation(url, { typed: false, devOrigins: [] }).allow ? 'load' : 'block';
   if (APP_SCHEMES.test(url) || /^intent:/i.test(url)) return 'external';
-  return 'block';
+  if (!/^https:/i.test(url)) return 'block';
+  if (!checkNavigation(url, { typed: false, devOrigins: [] }).allow) return 'block';
+  if (!topFrame) return 'load';
+  const target = siteKind(url);
+  if (target !== 'other') return 'load';
+  return current === 'official' ? 'block' : 'load';
 }
 
 /** Turns an Android "intent://" payment link into the plain app link it describes (for example upi://pay?...). */

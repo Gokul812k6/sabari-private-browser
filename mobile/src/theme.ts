@@ -1,5 +1,3 @@
-import { StyleSheet } from 'react-native';
-
 export const colors = {
   charcoal50: '#f7f7f6',
   charcoal100: '#efefed',
@@ -43,17 +41,3 @@ export const fonts = {
   semibold: 'Manrope_600SemiBold',
   bold: 'Manrope_700Bold',
 };
-
-export const space = (n: number) => n * 8;
-
-export const shared = StyleSheet.create({
-  card: {
-    backgroundColor: palette.surface,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: palette.border,
-    padding: 16,
-    gap: 12,
-  },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-});

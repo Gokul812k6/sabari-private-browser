@@ -33,7 +33,7 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - run: npm ci
+      - run: npm install --no-audit --no-fund
 
       - run: npx tsc --noEmit
 
@@ -43,18 +43,18 @@ jobs:
         working-directory: mobile/android
         run: ./gradlew assembleRelease --no-daemon
 
-      - run: cp android/app/build/outputs/apk/release/app-release.apk sabari-private-browser.apk
+      - run: cp android/app/build/outputs/apk/release/app-release.apk ticket2sabarimala.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: sabari-private-browser-apk
-          path: mobile/sabari-private-browser.apk
+          name: ticket2sabarimala-apk
+          path: mobile/ticket2sabarimala.apk
 
       - name: Publish download link
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: android-latest
-          name: Sabari Private Browser (Android)
-          body: Tap sabari-private-browser.apk below to download, then open it on your Android phone to install.
+          tag_name: ticket2sabarimala-latest
+          name: Ticket2Sabarimala (Android)
+          body: Tap ticket2sabarimala.apk below to download, then open it on your Android phone to install.
           make_latest: true
-          files: mobile/sabari-private-browser.apk
+          files: mobile/ticket2sabarimala.apk

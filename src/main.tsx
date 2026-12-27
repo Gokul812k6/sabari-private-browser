@@ -37,7 +37,7 @@ async function boot() {
       </StrictMode>,
     );
   } catch {
-    root.render(<Message title="Sabari Private Browser" body="Could not load your settings. Please reload the page or reopen the app." />);
+    root.render(<Message title="Ticket2Sabarimala" body="Could not load your settings. Please reload the page or reopen the app." />);
   }
 }
 

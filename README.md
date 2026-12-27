@@ -1,4 +1,4 @@
-# Sabari Private Browser 1.0
+# Ticket2Sabarimala 1.0
 
 A private, simple Windows desktop browser dedicated to the official Sabarimala booking website
 (https://sabarimalaonline.org/). It is built for pilgrims of every literacy level: big labelled
@@ -13,8 +13,9 @@ It comes in three forms that share the same booking rules:
   checklist, dates, reminders and saved tickets are kept in that browser only.
 - **Windows desktop app**: shows the official site inside the app and adds the network monitor,
   verification alerts, downloads and site zoom.
-- **Android phone app** (`mobile/`): shows the official site inside the app with big buttons, the
-  step guide, voice, six languages, saved tickets and alarm reminders. See `mobile/APK-GUIDE.md`
+- **Android phone app** (`mobile/`): a plain, fast private browser for the official site only:
+  big navigation buttons, loading and network status, and plain-language messages for the site's
+  browser checks and puzzles. No helpers, reminders or saved data. See `mobile/APK-GUIDE.md`
   for how to build the `.apk`. After changing shared rules, run `npm run sync-shared` in `mobile/`.
 
 ## Commands
@@ -75,6 +76,7 @@ Not verified here (needs a Windows machine): running the Electron window itself,
 CAPTCHA behaviour on the live site, installed Windows voices for each language, and building the
 portable `.exe`.
 
-Phone app: type-checking and lint pass. Not verified here: running it on a real phone, the live
+Phone app: not type-checked after the browser-only change (its packages could not be installed
+here); the cloud build checks types before building. Not verified here: running it on a real phone, the live
 site's checks inside the Android WebView (Android only reports the status code, so a `405` on the
-official site is shown as a human check), ticket downloads, and phone voices per language.
+official site is shown as a human check), and ticket downloads.

@@ -1,4 +1,4 @@
-# How to make the Sabari Private Browser phone app (APK)
+# How to make the Ticket2Sabarimala phone app (APK)
 
 This guide turns the `mobile` folder into an Android app file (`.apk`) that you can install on any Android phone.
 You do this once on a computer (Windows, Mac or Linux). The build itself happens on Expo's free cloud computers,
@@ -7,6 +7,12 @@ so you do **not** need Android Studio.
 ---
 
 ## Easiest way: a direct download link from GitHub (no computer setup)
+
+Current download link (always the newest version):
+
+```
+https://github.com/Gokul812k6/sabari-private-browser/releases/latest/download/ticket2sabarimala.apk
+```
 
 The project builds its own APK on GitHub for free, and publishes it at a fixed link.
 
@@ -17,7 +23,7 @@ The project builds its own APK on GitHub for free, and publishes it at a fixed l
 4. Your direct download link is then:
 
    ```
-   https://github.com/YOUR-NAME/YOUR-REPO/releases/latest/download/sabari-private-browser.apk
+   https://github.com/YOUR-NAME/YOUR-REPO/releases/latest/download/ticket2sabarimala.apk
    ```
 
    Replace `YOUR-NAME` and `YOUR-REPO` with your GitHub name and repository name.
@@ -109,19 +115,19 @@ To share the app with family, send them the same `.apk` file (for example over W
 
 ## First time using the app
 
-1. Pick your language and tap **Continue**.
-2. The official website opens inside the app. Sign in there as usual.
+1. Open the app. The official website starts loading straight away, with nothing else in the way.
+2. Sign in there as usual. You stay signed in the next time you open the app.
 3. If the site shows "checking your browser" or a picture puzzle, **wait or solve it yourself**. The app never skips these checks.
-4. After paying, when the official site shows the booking confirmation, open **My booking** and tap **Save my booking**.
-   Only an official reference number counts as a confirmed booking.
-5. Use **Reminders** to get an alarm before booking opens. Allow notifications when the phone asks.
+4. A thin bar at the top shows loading. If the site is slow or busy, the app says so in plain words. Please wait instead of tapping Refresh again and again.
+5. If the internet drops, turn on data or Wi-Fi and come back to the app. It reloads the page once by itself, or you can tap **Try again**.
+6. The app shows the phone's language when it is English, Malayalam, Tamil, Telugu, Kannada or Hindi, and English otherwise.
 
 ---
 
 ## Making a new version
 
 1. Raise `versionCode` (for example 1 to 2) and `version` in `app.json`.
-2. If the booking rules or languages in the main project changed, run:
+2. If the languages or site-safety rules in the main project changed, run:
    ```
    npm run sync-shared
    ```
@@ -152,7 +158,7 @@ The APK will be in `android/app/build/outputs/apk/release/`.
 ## Privacy
 
 - Your sign-in, passwords and payment details stay on the official website. The app never saves them.
-- Booking notes, dates and reminders are kept only on the phone. Nothing is sent anywhere.
+- The app saves nothing of its own and sends nothing anywhere. Only the website's own sign-in is remembered, like any browser.
 - No auto-booking, no auto-refresh, and no tricks to get around the website's checks.
 
 ## Something went wrong?
@@ -162,5 +168,4 @@ The APK will be in `android/app/build/outputs/apk/release/`.
 | `npm` is not recognised | Install Node.js (Step 2), then close and reopen the terminal. |
 | Build failed on expo.dev | Open the build page, read the red error at the bottom, and run `npm run build:apk` again. |
 | Phone says "App not installed" | Uninstall any older copy that was built with a different account, then install again. |
-| No alarm sound | Phone Settings, Apps, Sabari Private Browser, Notifications: turn on. Also allow "Alarms and reminders". |
-| No voice | Phone Settings, search "Text-to-speech", and install the voice for your language. |
+| Site keeps loading | The official site is busy. Wait a minute, then tap Refresh once. |

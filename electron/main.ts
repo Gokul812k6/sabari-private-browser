@@ -51,7 +51,7 @@ function createWindow(): void {
     minWidth: 1024,
     minHeight: 640,
     show: false,
-    title: 'Sabari Private Browser',
+    title: 'Ticket2Sabarimala',
     backgroundColor: nativeTheme.shouldUseDarkColors ? '#141414' : '#ffffff',
     autoHideMenuBar: true,
     webPreferences: {

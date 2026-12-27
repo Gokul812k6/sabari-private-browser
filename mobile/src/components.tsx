@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { useApp } from './app-state';
 import type { TextKey } from './i18n';
-import { fonts, palette, shared } from './theme';
+import { fonts, palette } from './theme';
 
 export type IconName = ComponentProps<typeof MaterialIcons>['name'];
 
@@ -24,31 +24,13 @@ export function Txt({
   style?: StyleProp<TextStyle>;
   lines?: number;
 }) {
-  const { size: scale } = useApp();
-  const fontSize = scale(size);
   return (
     <Text
       numberOfLines={lines}
-      style={[{ fontFamily: fonts[weight], fontSize, lineHeight: Math.round(fontSize * (size >= 20 ? 1.25 : 1.5)), color }, style]}
+      style={[{ fontFamily: fonts[weight], fontSize: size, lineHeight: Math.round(size * (size >= 20 ? 1.25 : 1.5)), color }, style]}
     >
       {children}
     </Text>
-  );
-}
-
-export function SpeakButton({ textKey, color = palette.accent }: { textKey: TextKey; color?: string }) {
-  const { say, t, preferences } = useApp();
-  if (!preferences.voice) return null;
-  return (
-    <Pressable
-      onPress={() => say(textKey)}
-      accessibilityRole="button"
-      accessibilityLabel={`${t('common.listen')}: ${t(textKey)}`}
-      hitSlop={8}
-      style={({ pressed }) => [styles.speak, pressed && { opacity: 0.6 }]}
-    >
-      <MaterialIcons name="volume-up" size={26} color={color} />
-    </Pressable>
   );
 }
 
@@ -57,34 +39,29 @@ export function BigButton({
   icon,
   onPress,
   tone = 'accent',
-  disabled,
   style,
 }: {
   label: string;
   icon?: IconName;
   onPress: () => void;
-  tone?: 'accent' | 'primary' | 'outline' | 'danger';
-  disabled?: boolean;
+  tone?: 'accent' | 'outline';
   style?: StyleProp<ViewStyle>;
 }) {
-  const { size } = useApp();
-  const background = { accent: palette.accent, primary: palette.primary, outline: palette.surface, danger: '#c62828' }[tone];
+  const background = tone === 'accent' ? palette.accent : palette.surface;
   const foreground = tone === 'outline' ? palette.text : '#ffffff';
   return (
     <Pressable
       onPress={onPress}
-      disabled={disabled}
       accessibilityRole="button"
       accessibilityLabel={label}
       style={({ pressed }) => [
         styles.big,
         { backgroundColor: background, borderColor: tone === 'outline' ? palette.border : background },
         pressed && { transform: [{ scale: 0.98 }], opacity: 0.9 },
-        disabled && { opacity: 0.45 },
         style,
       ]}
     >
-      {icon && <MaterialIcons name={icon} size={size(26)} color={foreground} />}
+      {icon && <MaterialIcons name={icon} size={26} color={foreground} />}
       <Txt size={17} weight="bold" color={foreground} style={{ flexShrink: 1, textAlign: 'center' }}>
         {label}
       </Txt>
@@ -119,22 +96,6 @@ export function IconButton({
   );
 }
 
-export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
-  return <View style={[shared.card, style]}>{children}</View>;
-}
-
-export function SectionTitle({ textKey }: { textKey: TextKey }) {
-  const { t } = useApp();
-  return (
-    <View style={shared.row}>
-      <Txt size={19} weight="bold" style={{ flex: 1 }}>
-        {t(textKey)}
-      </Txt>
-      <SpeakButton textKey={textKey} />
-    </View>
-  );
-}
-
 export function Notice({
   textKey,
   tone = 'info',
@@ -157,13 +118,11 @@ export function Notice({
       <Txt size={15} weight="semibold" color={tones.fg} style={{ flex: 1 }}>
         {t(textKey)}
       </Txt>
-      <SpeakButton textKey={textKey} color={tones.fg} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  speak: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   big: {
     minHeight: 60,
     borderRadius: 16,

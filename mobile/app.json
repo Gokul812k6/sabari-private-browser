@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Sabari Private Browser",
-    "slug": "sabari-private-browser",
+    "name": "Ticket2Sabarimala",
+    "slug": "ticket2sabarimala",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -11,28 +11,28 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "com.sabari.privatebrowser",
-      "versionCode": 1,
+      "package": "com.ticket2sabarimala.browser",
+      "versionCode": 2,
       "adaptiveIcon": {
         "backgroundColor": "#a5520b",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "permissions": ["android.permission.SCHEDULE_EXACT_ALARM"],
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.CAMERA",
         "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.ACCESS_COARSE_LOCATION",
-        "android.permission.READ_CONTACTS"
+        "android.permission.READ_CONTACTS",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
       "predictiveBackGestureEnabled": false
     },
     "plugins": [
-      "@react-native-community/datetimepicker",
-      "expo-font",
-      "expo-notifications"
+      "expo-font"
     ]
   }
 }

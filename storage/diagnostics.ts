@@ -88,7 +88,7 @@ export class DiagnosticsLog {
   exportSanitized(appVersion: string): string {
     return JSON.stringify(
       {
-        app: 'Sabari Private Browser',
+        app: 'Ticket2Sabarimala',
         version: appVersion,
         exportedAt: new Date().toISOString(),
         note: 'Contains only host, path shape, status, timing and classification. No cookies, headers, bodies or query values.',

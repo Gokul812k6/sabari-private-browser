@@ -1,7 +1,7 @@
 import type { Language } from '../types';
 
 const en = {
-  'app.name': 'Sabari Private Browser',
+  'app.name': 'Ticket2Sabarimala',
   'nav.browser': 'Booking site',
   'nav.dashboard': 'Overview',
   'nav.booking': 'My booking',
